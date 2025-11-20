@@ -40,6 +40,8 @@
 // ✅ Only display numbers that are greater than 50.
 // ✅ const numArray = [54, 23, 67, 12, 2, 89, 103, 43];
 
+import "./App.css";
+
 export default function App() {
   const names = ["Alice", "Bob", "Charlie", "Diana", "Ethan"];
   const favoriteFoods = ["Pizza", "Sushi", "Tacos", "Pasta", "Burgers"];
@@ -58,44 +60,69 @@ export default function App() {
 
   return (
     <div>
-      <h1>Names</h1>
-      <ul>
-        {names.map((name) => (
-          <li>{name}</li>
-        ))}
-      </ul>
-      <h1>Favorite Foods</h1>
-      {favoriteFoods.map((food) => (
-        <p>{food}</p>
-      ))}
-      <h1>Numbers</h1>
-      <ul>
-        {numbers.map((number) => (
-          <li>{number}</li>
-        ))}
-      </ul>
-      <h1>Animals</h1>
-      {animals.map((animal) => (
-        <div>{animal}</div>
-      ))}
-      <h1>Cities</h1>
-      {cities.map((city) => (
-        <p>{city[0].toUpperCase() + city.slice(1)}</p>
-      ))}
-      <h1>Colors</h1>
-      {colors.map((color) => (
-        <button>{color}</button>
-      ))}
-      <h1>Books</h1>
-      {books.map((book) => (
-        <h3>{book}</h3>
-      ))}
-      <h1>Filtering Numbers</h1>
-      {numArray
-        .filter((num) => num > 50)
-        .map((num) => (
-          <p>{num}</p>
-        ))}
+      <h1 className="mainHeading">Loop and Render Practice</h1>
+      <div className="container">
+        <div className="card">
+          <h1>Names</h1>
+          <ul>
+            {names.map((name) => (
+              <li>{name}</li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="card">
+          <h1>Favorite Foods</h1>
+          {favoriteFoods.map((food) => (
+            <p>{food}</p>
+          ))}
+        </div>
+
+        <div className="card">
+          <h1>Numbers</h1>
+          <ul>
+            {numbers.map((number) => (
+              <li>{number}</li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="card">
+          <h1>Animals</h1>
+          {animals.map((animal) => (
+            <div>{animal}</div>
+          ))}
+        </div>
+
+        <div className="card">
+          <h1>Cities</h1>
+          {cities.map((city) => (
+            <p>{city[0].toUpperCase() + city.slice(1)}</p>
+          ))}
+        </div>
+
+        <div className="card">
+          <h1>Colors</h1>
+          {colors.map((color) => (
+            <button>{color}</button>
+          ))}
+        </div>
+        <div className="card">
+          <h1>Books</h1>
+          {books.map((book) => (
+            <h3>{book}</h3>
+          ))}
+        </div>
+
+        <div className="card">
+          <h1>Filtering Numbers</h1>
+          {numArray
+            .filter((num) => num > 50)
+            .map((num) => (
+              <p>{num}</p>
+            ))}
+        </div>
+      </div>
     </div>
   );
 }
