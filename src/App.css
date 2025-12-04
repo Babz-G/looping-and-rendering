@@ -1,47 +1,190 @@
-@import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
+/* Imports font from Google */
+@import url("https://fonts.googleapis.com/css2?family=Righteous&display=swap");
 
+/* Make html, body, and root take up full height */
 html,
 body,
 #root {
   height: 100%;
 }
+/* Set box-sizing for the whole page */
 html {
   box-sizing: border-box;
 }
+/* Make all elements inherit box-sizing */
 *,
 *::before,
 *::after {
   box-sizing: inherit;
 }
 
+/* Define color and font variables we can reuse */
 :root {
   --white: #ffffff;
   --gray: #cccccc;
+  --medGray: #8e8e8e;
+  --drkGray: #6d7275;
   --black: #000000;
   --font: "Roboto", sans-serif;
 }
+/* Style the whole page background */
 body {
-  font-family: var(--font);
+  font-family: var(--font); /* Use our font variable */
+  background: linear-gradient(
+    135deg,
+    #ffecd2 0%,
+    #fcb69f 100%
+  ); /* Peachy gradient background */
+  min-height: 100vh; /* Takes up at least full screen height */
 }
+/* Style the main title */
 .mainHeading {
-  text-align: center;
-  font-size: 3rem;
+  text-align: center; /* Centers the text */
+  font-size: 3rem; /* Makes it bigger */
+  font-weight: 900; /* Makes it super bold */
+  background: linear-gradient(
+    90deg,
+    #9333ea 0%,
+    #ff0099 100%
+  ); /* Purple to pink gradient */
+  -webkit-background-clip: text; /* Clips gradient to text */
+  -webkit-text-fill-color: transparent; /* Makes text transparent to show gradient */
+  background-clip: text; /* Clips gradient to text */
+  margin: 40px 0 10px 0; /* Adds space around it */
+  text-transform: uppercase; /* Makes all letters capital */
+  letter-spacing: 3px; /* Adds space between letters */
+  font-family: "Righteous", sans-serif; /* Google font */
 }
-.card {
-  background-color: var(--white);
-  border: 1px solid var(--gray);
-  border-radius: 8px;
-  padding: 20px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  text-align: center;
-  height: 300px;
-  width: 85%;
-}
+/* Container that holds all the cards */
 .container {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
-  padding: 20px;
-  max-width: 1400px;
-  margin: 0 auto;
+  display: grid; /* Use grid layout */
+  grid-template-columns: repeat(4, 1fr); /* Makes 4 equal columns */
+  gap: 20px; /* Space between cards */
+  padding: 20px; /* Space around the edges */
+  max-width: 1400px; /* Don't get wider than this */
+  margin: 0 auto; /* Center the container */
+}
+
+/* Style each card */
+.card {
+  background-color: var(--white); /* White background */
+  border: 1px solid var(--gray); /* Gray border */
+  border-radius: 8px; /* Rounded corners */
+  padding: 20px; /* Space inside the card */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+  text-align: center; /* Centers the text */
+  height: 350px; /* Fixed height */
+  width: 100%; /* Take full width of grid column */
+  transition: transform 0.3s ease, box-shadow 0.3s ease; /* Smooth animation */
+  animation: fadeIn 1.5s ease-in; /* Fade in when page loads */
+  border-radius: 20px; /* More rounded corners */
+  border: 3px solid var(--black); /* Thick black border */
+  font-size: 1.2rem; /* Bigger text */
+}
+
+/* What happens when you hover over a card */
+.card:hover {
+  transform: translateY(-10px); /* Moves card up */
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2); /* Bigger shadow */
+}
+/* First card gets purple gradient */
+.card:nth-child(1) {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: var(--white); /* White text */
+  animation-delay: 0.1s; /* Start fade-in slightly later */
+}
+
+/* Second card gets pink gradient */
+.card:nth-child(2) {
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  color: var(--white);
+  animation-delay: 0.2s;
+}
+
+/* Third card gets blue gradient */
+.card:nth-child(3) {
+  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  color: var(--white);
+  animation-delay: 0.3s;
+}
+
+/* Fourth card gets green gradient */
+.card:nth-child(4) {
+  background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+  color: var(--white);
+  animation-delay: 0.4s;
+}
+
+/* Fifth card gets pink-yellow gradient */
+.card:nth-child(5) {
+  background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+  color: var(--white);
+  animation-delay: 0.5s;
+}
+
+/* Sixth card gets cyan-purple gradient */
+.card:nth-child(6) {
+  background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);
+  color: var(--white);
+  animation-delay: 0.6s;
+}
+
+/* Seventh card gets light blue-pink gradient */
+.card:nth-child(7) {
+  background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+  color: var(--white);
+  animation-delay: 0.7s;
+}
+
+/* Eighth card gets soft pink gradient */
+.card:nth-child(8) {
+  background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+  color: var(--white);
+  animation-delay: 0.8s;
+}
+
+/* Animation that makes cards fade in from bottom */
+@keyframes fadeIn {
+  from {
+    opacity: 0; /* Starts invisible */
+    transform: translateY(20px); /* Starts lower */
+  }
+  to {
+    opacity: 1; /* Ends fully visible */
+    transform: translateY(0); /* Ends at normal position */
+  }
+}
+
+/* Styles all buttons */
+button {
+  padding: 10px 20px; /* Space inside button */
+  margin: 5px; /* Space around button */
+  border: none; /* No border */
+  border-radius: 5px; /* Rounded corners */
+  font-size: 1.2rem; /* Bigger text */
+  font-weight: medium; /* Medium boldness */
+  cursor: pointer; /* Show hand cursor on hover */
+  transition: transform 0.2s ease, opacity 0.2s ease; /* Smooth animation */
+  background-color: var(--medGray); /* Gray background */
+  color: var(--white); /* White text */
+  letter-spacing: 1.6px; /* Space between letters */
+}
+
+/* What happens when you hover over a button */
+button:hover {
+  transform: scale(1.1); /* Makes button bigger */
+  opacity: 0.9; /* Slightly see-through */
+  background-color: var(--drkGray); /* Darker gray */
+  transform: scale(1.1); /* Makes button bigger (repeated) */
+  animation: bounce 0.5s ease; /* Play bounce animation */
+}
+/* Animation that makes buttons bounce */
+@keyframes bounce {
+  0%,
+  100% {
+    transform: translateY(0) scale(1.1); /* Start and end normal */
+  }
+  50% {
+    transform: translateY(-10px) scale(1.1); /* Middle: jump up */
+  }
 }
